@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" font-family="Helvetica, Arial, sans-serif">
+  <rect width="720" height="440" fill="#ffffff"/>
+  <text x="70" y="32" font-size="17" font-weight="bold" fill="#191919">Same model, same questions: the score is set by the reply limit</text>
+  <text x="70" y="54" font-size="12.5" fill="#666666">Every miss was a reply cut off before its answer; 0 of 416 completed answers were wrong</text>
+  <g stroke="#e6e6e6" stroke-width="1">
+    <line x1="70" y1="360" x2="690" y2="360"/>
+    <line x1="70" y1="292.5" x2="690" y2="292.5"/>
+    <line x1="70" y1="225" x2="690" y2="225"/>
+    <line x1="70" y1="157.5" x2="690" y2="157.5"/>
+    <line x1="70" y1="90" x2="690" y2="90"/>
+  </g>
+  <g font-size="12" fill="#666666" text-anchor="end">
+    <text x="58" y="364">0</text>
+    <text x="58" y="296.5">25</text>
+    <text x="58" y="229">50</text>
+    <text x="58" y="161.5">75</text>
+    <text x="58" y="94">100</text>
+  </g>
+  <text x="20" y="225" font-size="12" fill="#666666" text-anchor="middle" transform="rotate(-90 20 225)">Accuracy (%)</text>
+  <g font-size="12" fill="#666666" text-anchor="middle">
+    <text x="70" y="382">50</text>
+    <text x="207.7" y="382">100</text>
+    <text x="345.5" y="382">200</text>
+    <text x="483.2" y="382">400</text>
+    <text x="670" y="382">1024</text>
+  </g>
+  <text x="380" y="412" font-size="12" fill="#666666" text-anchor="middle">Reply-length limit (max_tokens, log scale)</text>
+  <polyline points="70,357.8 207.7,344.3 345.5,243.1 483.2,117 670,90" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round"/>
+  <g fill="#257de0" stroke="#ffffff" stroke-width="2">
+    <circle cx="70" cy="357.8" r="5"/>
+    <circle cx="207.7" cy="344.3" r="5"/>
+    <circle cx="345.5" cy="243.1" r="5"/>
+    <circle cx="483.2" cy="117" r="5"/>
+    <circle cx="670" cy="90" r="5"/>
+  </g>
+  <g font-size="12.5" fill="#191919" text-anchor="middle">
+    <text x="70" y="343">0.8%</text>
+    <text x="207.7" y="330">6%</text>
+    <text x="345.5" y="229">43%</text>
+    <text x="483.2" y="103">90%</text>
+    <text x="670" y="76">100%</text>
+  </g>
+</svg>
