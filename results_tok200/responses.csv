@@ -1,0 +1,1169 @@
+template,run,question_id,raw,parsed,expected,correct
+T1_plain,1,h01,"The positive fraction is p = 4,000 / 20,000 = 0.2. Ddpcr assumes Poisson loading,",,C,0
+T1_plain,1,h02,"The three serial dilutions multiply to a total dilution factor of 10 × 5 × 4 = 200.
+
+Original concentration = final concentration × total dilution factor = 2.5 copies/µL × 200 = 500 copies/µL.
+
+Answer: A",A,A,1
+T1_plain,1,h03,"**Step 1: Mean**
+(98 + 102 + 100 + 104 + 96) / 5 = 500 / 5 = 100
+
+**Step 2: Sum of squared deviations**",,D,0
+T1_plain,1,h04,"**Setup:** Use Bayes' theorem for the positive predictive value (PPV):
+
+PPV = (Sensitivity × Prevalence) / [(Sensitivity × Prevalence) + (1 − Specificity) × (1 − Prevalence)]
+
+**Calculation:**",,B,0
+T1_plain,1,h05,"With 3 biopsies per patient, a random row-level 70/30 split scatters a single patient's biopsies across both train and test. The model can then recognize patient-specific features (staining, tissue characteristics, batch signatures) that correlate with the label for that patient, so the test AUC of 0.95 overstates how well it generalizes to unseen patients. A new hospital then gives a truly independent population, and performance drops to 0.70.
+
+The other options don't fit as well. Class imbalance",,C,0
+T1_plain,1,h06,"With 20 independent tests, each true null has a 0.95 chance of not producing a false positive. The chance that none of the 20 tests is a false positive is 0.95^20 ≈ 0.358. So the probability of at least one false positive is 1 − 0.358 ≈ 0.642, or about 64%.
+
+Answer: D",D,D,1
+T1_plain,1,h07,"Start with the total events and apply each gating fraction in turn:
+
+1. Lymphocyte gate: 1,000,000 × 0.60 = 600,000 events
+2. CD3+ within lymphocytes: 600,000 × 0.70 = 420,000 events
+3. CAR+ within CD3+: 420,000 × 0.40 = 168,000 events
+
+The CAR+ count is 168,000.
+
+Answer",,B,0
+T1_plain,1,h08,"**Approach:** In ddPCR, the ratio of transgene copies to reference-gene",,C,0
+T1_plain,1,h09,"Precision = TP / flagged = 75 / 150 = 0.5.
+Recall = TP / actual positives = 75 / 100 = 0.75.
+
+F1 = 2PR / (P + R) = 2(0.5)(0.75) / (0.5 + 0.75) = 0.75 / 1.25 = 0.60.
+
+Answer: A",A,A,1
+T1_plain,1,h10,"Balanced accuracy is the average of sensitivity (recall on the positive class) and specificity (recall on the negative class).
+
+- Negative class (95% of cases): the classifier predicts negative for all of them, so specificity = 100%.
+- Positive class (5% of cases): the classifier predicts negative for all of them, so sensitivity = 0%.
+
+Balanced accuracy = (100% + 0%) / 2 = 50%.
+
+This matches the chance level for a balanced problem, showing why balanced accuracy is more informative than plain accuracy (which would be 95% here).
+
+Answer: C",C,C,1
+T1_plain,1,h11,"The model is y_t = 5 + 2t + e_t, so y_(t-1) = 5 + 2(t-1) + e_(t-1).
+
+Subtracting:
+
+y_t - y_(t-1) = (5 + 2t + e_t) - (5 + 2t - 2 + e_(t-1)) = 2 + e_t - e_(t-1)
+
+Taking expectations, E[e_t] = E[e_(t-1)] = 0, so the mean of the differenced series is 2",,D,0
+T1_plain,1,h12,"At the EC50, the 4PL curve is halfway between its two asymptotes, so the response there is the midpoint of the bottom and top.",,B,0
+T1_plain,1,h13,"Mean + 3 SD: 0.05 + 3(0.01) = 0.05 + 0.03 = 0.08.
+
+This is the signal threshold at the limit of detection, so the answer is option C.
+
+Answer: C",C,C,1
+T1_plain,1,h14,**Setting up the interval:** The s,,A,0
+T1_plain,1,h15,"Going from 10^6 to 10^2 infectious units is a 4-log reduction, so the remaining fraction is 10^2 / 10^6 = 10^-4 = 0.01%.
+
+The fraction removed is therefore 100% − 0.01% = 99.99%.
+
+Checking the options: 99.9% would leave 0.1% (10^-3), and 99.9999% would leave 0.0001% (10^-6), so neither",,D,0
+T1_plain,1,h16,"The odds ratio compares the odds of exposure among cases with the odds of exposure among controls, which is equivalent to the cross-product ratio of the 2×2 table:
+
+| | Exposed | Unexposed |
+|---|---|---|
+| Cases | 30 | 10 |
+| Controls | 70 | 90 |
+
+- Odds of exposure in cases = 30/10",,B,0
+T1_plain,1,h17,"SHAP (SHapley Additive exPlanations) values satisfy the local accuracy (additivity) property: for a single prediction, the base value (the expected model output over the background data) plus the sum of the SHAP values of all features equals the model's output for that instance.
+
+Checking the options:
+- A is wrong: SHAP values need not sum to zero; they sum to the difference between the prediction and the base value.
+- B is correct: this is the efficiency/local accuracy property.
+- C is wrong: this holds only for linear models with independent features, not in general.
+- D is wrong: a large local SHAP value for one instance does not imply the",,B,0
+T1_plain,1,h18,"The culture grows from 1 × 10^5 to 8 × 10^5 cells, an 8-fold increase. Since 8 = 2^3, that is 3 doublings.
+
+Over 72 hours with 3 doublings, the doubling time is 72 / 3 = 24 hours.
+
+Check using the formula: t_d = t·ln2 / ln(N/N₀) = 72 × 0.693 / ln 8 = 72 × 0.693 / 2.079 = 24 hours.",,C,0
+T1_plain,1,h19,"The absolute risk reduction is the control event rate minus the treated event rate: 20% − 15% = 5%, or 0.05.
+
+The number needed to treat is the reciprocal of the absolute risk reduction: NNT = 1 / 0.05 = 20.
+
+Answer: D",D,D,1
+T1_plain,1,h20,"Fitting a StandardScaler on the full dataset means its mean and standard deviation are computed using test-set observations as well. Information from the test set therefore leaks into the preprocessing step, so the test data is no longer truly unseen. This typically makes the test performance estimate optimistically biased, though the effect is often small for simple scalers. It does not stop the model from converging, does not drive training accuracy to chance, and does not drop any features.
+
+Answer: B",B,B,1
+T1_plain,2,h01,"**Step 1: Positive fraction.** 4,000 of 20,000 droplets are positive",,C,0
+T1_plain,2,h02,"The dilutions are sequential, so the total dilution factor is the product of the individual factors:
+
+10 × 5 × 4 = 200
+
+The final measured concentration is the original concentration divided by 200, so the original concentration is:
+
+2.5 copies/µL × 200 = 500 copies/µL
+
+Answer: A",A,A,1
+T1_plain,2,h03,"The mean is (98 + 102 + 100 + 104 + 96) / 5 = 100.
+
+The squared deviations from the mean are 4, 4, 0, 16 and 16, which sum to",,D,0
+T1_plain,2,h04,"**Working:** Use Bayes' theorem for a population of 10,000 people.
+
+- Diseased: 2% × 10,000 = 200. True positives = 90% × 200 = 180.
+- Healthy: 9,800. False positives = (1 − 95%) × 9,800 = 490.",,B,0
+T1_plain,2,h05,"The key clue is that each patient contributes 3 biopsies and the split was done at the row level rather than the patient level. This means that biopsies from the same patient can land in both the training and test sets. A model can then exploit patient-specific features (staining patterns, tissue characteristics, or other patient-level signatures) that are shared across that patient's biopsies, effectively ""recognizing"" patients rather than learning the disease signal. This leakage inflates the held-out AUC to 0.95. When the model is applied to a new hospital, none of those patients were seen before, and performance drops to 0.70, which is closer to the model's true generalization",,C,0
+T1_plain,2,h06,"With 20 independent true nulls, each test has a 5% chance of a false positive, so the chance that a given test does not produce one is 0.95.
+
+The probability that none of the 20 tests produces a false positive is 0.95^20 ≈ 0.358.
+
+So the probability of at least one false positive is 1 − 0.358 ≈ 0.642, or about 64%.
+
+Answer: D",D,D,1
+T1_plain,2,h07,"Start with the total events and apply each gate in turn:
+
+1. Lymphocytes: 1,000,000 × 0.60 = 600,000
+2. CD3+ within lymphocytes: 600,000 × 0.70 = 420,000
+3. CAR+ within CD3+: 420,000 × 0.40 = 168,000
+
+Answer: B",B,B,1
+T1_plain,2,h08,,,C,0
+T1_plain,2,h09,"Precision = TP / flagged = 75 / 150 = 0.5
+Recall = TP / actual positives = 75 / 100 = 0.75
+
+F1 = 2 × (precision × recall) / (precision + recall) = 2 × (0.5 × 0.75) / (0.5 + 0.75) = 0.75 / 1.25 = 0.6
+
+Answer: A",A,A,1
+T1_plain,2,h10,"Balanced accuracy is the average of sensitivity (true positive rate) and specificity (true negative rate).
+
+- Suppose the dataset is 95% negative and 5% positive.
+- The classifier predicts ""negative"" for every case, so:
+  - Specificity (negatives correctly identified) = 100%
+  - Sensitivity (positives correctly identified) = 0%
+- Balanced accuracy = (100% + 0%) / 2 = 50%
+
+This matches the intuition that a classifier with no discriminative ability scores 50% on balanced accuracy, regardless of class imbalance. Plain accuracy would",,C,0
+T1_plain,2,h11,"First difference: y_t - y_{t-1} = (5 + 2t + e_t) - (5 + 2(t-1) + e_{t-1}) = 2 + e_t - e_{t-1}.
+
+Taking expectations: E[e_t] = 0 and E[e_{t-1}] = 0, so the mean is 2 + 0 - 0 = 2.
+
+The deterministic trend is removed by differencing, leaving a constant drift of 2, which is the slope coefficient.
+
+Answer: D",D,D,1
+T1_plain,2,h12,"At the EC50, the 4-parameter logistic curve is exactly halfway between its two asymptotes. Writing the model as
+
+y = d + (a − d) / (1 +",,B,0
+T1_plain,2,h13,"Mean + 3 SD: 0.05 + 3(0.01) = 0.05 + 0.03 = 0.08.
+
+This is the signal threshold at the limit of detection, so the answer is option C.
+
+Answer: C",C,C,1
+T1_plain,2,h14,The stand,,A,0
+T1_plain,2,h15,"The clearance step reduces virus from 10^6 to 10^2 infectious units, a 10^4-fold (four log) reduction.
+
+- Fraction remaining = 10^2 / 10^6 = 10^-4 = 0.01%
+- Fraction removed = 100% − 0.01% = 99.99%
+
+Option B (4%) confuses the log reduction (4) with a percentage. Option A corresponds to only a 3-log reduction, and option C",,D,0
+T1_plain,2,h16,"**Setting up the 2×2 table:**
+
+| | Cases | Controls |
+|---|---|---|
+| Exposed | 30 | 70 |
+| Unexposed | 10 | 90 |
+
+**Odds ratio (cross-product):**
+
+OR = (a × d) / (b × c) = (30 × 90) / (10 × 70) = 2700 / 700 ≈",,B,0
+T1_plain,2,h17,"SHAP values satisfy local accuracy (additivity): for a single prediction, the expected/base value plus the sum of the feature attributions equals the model's output for that instance.
+
+Checking the options:
+- A is false: SHAP values generally do not sum to zero; they sum to the difference between the prediction and the base value.
+- B is true: this is the local accuracy property.
+- C is false: it holds only for linear models with independent features, not in general.
+- D is false: importance is a global notion, and the largest SHAP value for one prediction need not correspond to the globally most important feature.
+
+Answer: B",B,B,1
+T1_plain,2,h18,"Growth from 1 x 10^5 to 8 x 10^5 is a factor of 8, which equals 2^3. So the culture doubled 3 times in 72 hours.
+
+Doubling time = 72 hours / 3 = 24 hours.
+
+Check: 1 x 10^5 → 2 x 10^5 (24 h) → 4 x 10^5 (48 h) → 8 x 10^5 (72 h).
+
+Answer: C",C,C,1
+T1_plain,2,h19,"The absolute risk reduction is the control event rate minus the treated event rate: 20% − 15% = 5%, or 0.05.
+
+The number needed to treat is the reciprocal of the ARR: NNT = 1 / 0.05 = 20.
+
+Answer: D",D,D,1
+T1_plain,2,h20,"Fitting a StandardScaler on the full dataset before splitting means the scaler's mean and standard deviation are computed using test-set observations as well. The test data therefore influences the preprocessing applied to the training data, which is a form of data leakage. The result is that the test performance estimate can look better than it would on truly unseen data, i.e., it is optimistically biased.
+
+The other options are incorrect: scaling leakage does not prevent convergence, does not push training accuracy to chance, and does not drop categorical features.
+
+Answer: B",B,B,1
+T1_plain,3,h01,"**Step 1: Positive fraction.** p = 4,000 / 20,000 = 0.20
+
+**Step 2:",,C,0
+T1_plain,3,h02,"The three serial dilutions multiply together: 10 × 5 × 4 = 200. The final measured concentration is the original concentration divided by 200, so the original is 2.5 × 200 = 500 copies/µL.
+
+Answer: A",A,A,1
+T1_plain,3,h03,"The mean is (98 + 102 + 100 + 104 + 96) / 5 = 100.
+
+The deviations from the mean are −2, 2, 0, 4 and −4. Their squares sum to",,D,0
+T1_plain,3,h04,"**Working:**
+
+Using Bayes' theorem with prevalence = 0.02, sensitivity = 0.90, and specificity = 0.95:
+
+- True positives: 0.90 × 0.02 = 0.018
+- False positives: (1 − 0.95) × (1 − 0.02)",,B,0
+T1_plain,3,h05,"Random row-level splitting puts some of a patient's three biopsies in train and others in test. The model can then recognize patient-specific features (tissue characteristics, staining, or other patient-level signals) rather than learning generalizable disease patterns. This leakage inflates the test AUC to 0.95. On a new hospital's data, none of those patients appear in training, so performance drops to 0.70.
+
+The other options don't fit as well. Class imbalance would not produce this specific gap between a random split and an external site. A high learning rate would",,C,0
+T1_plain,3,h06,"With 20 independent true null hypotheses, each test has a 0.05 chance of a false positive, so each has a 0.95 chance of not producing one.
+
+- P(no false positives) = 0.95^20 ≈ 0.358
+- P(at least one false positive) = 1 − 0.358 ≈ 0.642, or about 64%
+
+Option A (5%) is the per-test rate, not the family-wise rate. Option B (36%) is the probability of no",,D,0
+T1_plain,3,h07,"1,000,000 events × 0.60 = 600,000 lymphocytes.
+600,000 × 0.70 = 420,000 CD3+ cells.
+420,000 × 0.40 = 168,000 CAR+ cells.
+
+Checking the options: 168,000 matches option B.
+
+Answer: B",B,B,1
+T1_plain,3,h08,"**Working:**
+
+In ddPCR, copy concentrations are proportional to the number of target sequences per cell. The reference gene is present at 2 copies per diploid genome, so the vector copy number (VCN) per cell is:
+
+VCN = (transgene copies/µL ÷",,C,0
+T1_plain,3,h09,"Precision = TP / flagged = 75 / 150 = 0.5
+Recall = TP / actual positives = 75 / 100 = 0.75
+
+F1 = 2PR / (P + R) = 2(0.5)(0.75) / (0.5 + 0.75) = 0.75 / 1.25 = 0.60
+
+Answer: A",A,A,1
+T1_plain,3,h10,"Balanced accuracy is the average of sensitivity (recall on the positive class) and specificity (recall on the negative class).
+
+- Dataset: 95% negative, 5% positive.
+- The classifier predicts ""negative"" for every case.
+- Specificity (true negatives / all actual negatives) = 100%, since every negative is correctly labeled.
+- Sensitivity (true positives / all actual positives) = 0%, since no positive is detected.
+
+Balanced accuracy = (100% + 0%) / 2 = 50%.
+
+This matches the intuition that a constant classifier carries no information about the class, so it scores at chance",,C,0
+T1_plain,3,h11,"First differences: y_t - y_{t-1} = (5 + 2t + e_t) - (5 + 2(t-1) + e_{t-1}) = 2 + e_t - e_{t-1}.
+
+Taking expectations, E[e_t] = E[e_{t-1}] = 0, so the mean of the differenced series is 2.
+
+Answer: D",D,D,1
+T1_plain,3,h12,"At the EC50, the 4-parameter logistic curve sits halfway between its two asymptotes.
+
+The 4PL model is y = d + (a − d) / (1 + (x/c)^b), where a and d are the bottom and top asymptotes and c is the EC50. At x = c, (x/c)^b = 1, so y = d + (a − d)/2.",,B,0
+T1_plain,3,h13,"Mean + 3 SD: 0.05 + 3(0.01) = 0.05 + 0.03 = 0.08.
+
+The limit of detection expressed as a signal is 0.08, which corresponds to option C.
+
+Answer: C",C,C,1
+T1_plain,3,h14,,,A,0
+T1_plain,3,h15,"The clearance step reduces virus from 10^6 to 10^2 infectious units, a 10^4-fold (log10 reduction of 4) decrease.
+
+- Fraction remaining = 10^2 / 10^6 = 10^-4 = 0.01%
+- Fraction removed = 100% − 0.01% = 99.99%
+
+This corresponds to a 4-log reduction, and 99.99% matches option D. Option A (99.9%) would be only",,D,0
+T1_plain,3,h16,"The odds ratio compares the odds of exposure among cases with the odds of exposure among controls, which is equivalent to the cross-product ratio of the 2×2 table:
+
+| | Exposed | Unexposed |
+|---|---|---|
+| Cases | 30 | 10 |
+| Controls | 70 | 90 |
+
+- Odds of exposure in cases = 30/10",,B,0
+T1_plain,3,h17,"SHAP (SHapley Additive exPlanations) values satisfy the local accuracy (additivity) property: for a single prediction, the base value (the expected model output over the background data) plus the sum of the SHAP values of all features equals the model's output for that instance.
+
+Checking the options:
+- A is wrong: SHAP values do not generally sum to zero; they sum to the difference between the prediction and the base value.
+- B is correct: this is the efficiency/local accuracy property.
+- C is wrong: this holds only for linear models with independent features, not in general.
+- D is wrong: a feature's local SHAP value magnitude need",,B,0
+T1_plain,3,h18,"The culture grows from 1 × 10^5 to 8 × 10^5 cells, a factor of 8 = 2³. That means 3 doublings occurred over 72 hours.
+
+Doubling time = 72 h ÷ 3 = 24 hours.
+
+Answer: C",C,C,1
+T1_plain,3,h19,"The number needed to treat depends on the absolute risk reduction (ARR), which is the difference in event rates between the control and treated groups.
+
+- Control event rate: 20% = 0.20
+- Treated event rate: 15% = 0.15
+- ARR = 0.20 − 0.15 = 0.05
+- NNT = 1 / ARR = 1 / 0.05 = 20
+
+So about 20 patients must be treated to prevent one event. Option A (5) would correspond to a 20%",,D,0
+T1_plain,3,h20,"Fitting a StandardScaler on the full dataset before splitting means the scaler's mean and standard deviation are computed using test-set observations too. The test data therefore influences the preprocessing applied to the training data, which is a form of data leakage. The result is that the test performance estimate can be optimistically biased, because the evaluation is no longer fully independent of the training process.
+
+The other options do not follow: scaling does not prevent convergence, training accuracy is not forced to chance, and scaling does not drop categorical features.
+
+Answer: B",B,B,1
+T2_formal,1,h01,"**Working:**
+
+1. Fraction of positive droplets: p = 4,000 / 20,000 = 0.2.
+2. Poisson correction gives the mean copies per droplet: λ = −",,C,0
+T2_formal,1,h02,"The three serial dilutions multiply together: 1:10 × 1:5 × 1:4 gives a total dilution factor of 200.
+
+Original concentration = final concentration × total dilution factor = 2.5 copies/µL × 200 = 500 copies/µL.
+
+Answer: A",A,A,1
+T2_formal,1,h03,"The mean is (98 + 102 + 100 + 104 + 96) / 5 = 100.
+
+The deviations from the mean are -2, 2, 0, 4 and -4, so the squared deviations sum to 4",,D,0
+T2_formal,1,h04,"**Positive predictive value (PPV)** combines sensitivity, specificity, and prevalence via Bayes' theorem:
+
+PPV = (Sens × Prev) / [(Sens × Prev) + (1 − Spec) × (1 − Prev)]
+
+- True positives: 0.90",,B,0
+T2_formal,1,h05,"The key issue is how the data was split. Each patient contributed three biopsies, and the split was done at the row (biopsy) level rather than the patient level. This means biopsies from the same patient can land in both the training and test sets. Because biopsies from one patient share patient-specific characteristics (genetics, tissue properties, staining batch, and so on), the model can effectively recognize patients it has already seen, which inflates the test AUC. When the model is applied to a new hospital's patients, that leakage advantage disappears, and performance drops to what the model truly generalizes to.
+
+Checking the alternatives:
+- A (class imbalance in",,C,0
+T2_formal,1,h06,"Each test has a 0.05 chance of a false positive when its null is true, and the tests are independent. The probability that none of the 20 tests produces a false positive is 0.95^20.
+
+0.95^20 ≈ 0.3585.
+
+So the probability of at least one false positive is 1 − 0.3585 ≈ 0.6415, or about 64%.
+
+Answer: D",D,D,1
+T2_formal,1,h07,"Start with the total events and apply each gating fraction in turn:
+
+1. Lymphocyte gate: 1,000,000 × 0.60 = 600,000 events
+2. CD3+ within lymphocytes: 600,000 × 0.70 = 420,000 events
+3. CAR+ within CD3+: 420,000 × 0.40 = 168,000 events
+
+The answer is 168,000.
+
+Answer: B",B,B,1
+T2_formal,1,h08,"The vector copy number (VCN) is the transgene signal normalized to the reference gene, scaled by the reference's copy number per cell.
+
+1. Transgene-to-reference ratio: 3,000 / 2,000 = 1.5
+2. The reference gene is present at 2 copies per diploid genome, so VCN =",,C,0
+T2_formal,1,h09,"Precision = TP / flagged = 75 / 150 = 0.5
+Recall = TP / actual positives = 75 / 100 = 0.75
+
+F1 = 2 × P × R / (P + R) = 2 × 0.5 × 0.75 / (0.5 + 0.75) = 0.75 / 1.25 = 0.6
+
+Answer: A",A,A,1
+T2_formal,1,h10,"Balanced accuracy is the average of sensitivity (recall on the positive class) and specificity (recall on the negative class).
+
+- Sensitivity (positive class): the classifier predicts negative for every case, so it correctly identifies none of the positives. Sensitivity = 0%.
+- Specificity (negative class): it correctly predicts all negatives. Specificity = 100%.
+
+Balanced accuracy = (0% + 100%) / 2 = 50%.
+
+This matches the intuition that a classifier which ignores the input gets 50% balanced accuracy, regardless of class imbalance, whereas plain accuracy",,C,0
+T2_formal,1,h11,"First differences: y_t - y_{t-1} = (5 + 2t + e_t) - (5 + 2(t-1) + e_{t-1}) = 2 + e_t - e_{t-1}.
+
+The mean of e_t is 0, so the mean of the differenced series is 2 + 0 - 0 = 2.
+
+Answer: D",D,D,1
+T2_formal,1,h12,"At the EC50, the 4-parameter logistic curve sits halfway between its two asymptotes.
+
+The 4PL model is y = d + (a − d) / (1 + (x/c)^b), where a and d are the bottom and top asymptotes (or vice versa, depending on the convention), c is the EC50, and b is the slope. At x = c, the term (x",,B,0
+T2_formal,1,h13,"Mean + 3 SD = 0.05 + 3(0.01) = 0.05 + 0.03 = 0.08.
+
+Answer: C",C,C,1
+T2_formal,1,h14,,,A,0
+T2_formal,1,h15,"The reduction is from 10^6 to 10^2 infectious units, a 4-log reduction. The fraction remaining is 10^2 / 10^6 = 10^-4 = 0.01%, so the fraction removed is 100% − 0.01% = 99.99%.
+
+Answer: D",D,D,1
+T2_formal,1,h16,"**Setting up the 2×2 table:**
+
+| | Exposed | Unexposed |
+|---|---|---|
+| Cases | 30 | 10 |
+| Controls | 70 | 90 |
+
+**Odds ratio (cross-product):**
+
+OR = (a × d) / (b × c) = (30 × 90) / (10 × 70) = 2700 / 700",,B,0
+T2_formal,1,h17,"The SHAP local accuracy (efficiency) property states that for a single prediction, the base value (expected model output) plus the sum of the SHAP values of all features equals the model's output for that instance.
+
+Checking the options:
+- A is wrong: SHAP values sum to the difference between the prediction and the base value, not zero.
+- B is correct: this is the local accuracy property.
+- C is wrong: this holds only for linear models with independent features, not in general.
+- D is wrong: a large local SHAP value doesn't imply global importance ranking in that way.
+
+Answer: B",B,B,1
+T2_formal,1,h18,"The culture grows from 1 × 10^5 to 8 × 10^5 cells, a factor of 8. Since 8 = 2^3, the culture undergoes 3 doublings. Over 72 hours, the doubling time is 72 ÷ 3 = 24 hours.
+
+Answer: C",C,C,1
+T2_formal,1,h19,"**Absolute risk reduction:** The control event rate is 20% and the treated event rate is 15%, so ARR = 20% − 15% = 5% = 0.05.
+
+**Number needed to treat:** NNT = 1 / ARR = 1 / 0.05 = 20.
+
+Answer: D",D,D,1
+T2_formal,1,h20,"The question asks about fitting a StandardScaler on the full dataset before splitting. Fitting the scaler computes the mean and standard deviation from all rows, including the test set. This means information about the test distribution leaks into the training preprocessing, so the test performance estimate can be optimistically biased. It does not stop convergence, does not necessarily push training accuracy to chance, and does not drop categorical features.
+
+Answer: B",B,B,1
+T2_formal,2,h01,"**Working:**
+
+1. Fraction of droplets positive: p = 4,000 / 20,000 = 0.20
+2. Poisson correction for the mean number of copies per droplet: λ = −ln(1 − p) = −ln(",,C,0
+T2_formal,2,h02,"The three serial dilutions multiply together: 10 × 5 × 4 = 200. The final concentration is the original concentration divided by 200, so the original concentration is 2.5 × 200 = 500 copies/µL.
+
+Answer: A",A,A,1
+T2_formal,2,h03,"**Step 1: Mean**
+(98 + 102 + 100 + 104 + 96) / 5 = 500 / 5 = 100
+
+**Step 2: Sum of squared deviations**
+Deviations from",,D,0
+T2_formal,2,h04,"**Working:** Use Bayes' theorem for the positive predictive value:
+
+- True positives: sensitivity × prevalence = 0.90 × 0.02 = 0.018
+- False positives: (1 − specificity) × (1 − prevalence) = 0.05 × 0.98 = 0.049
+
+P",,B,0
+T2_formal,2,h05,"The key issue is how the data was split. Each patient contributed 3 biopsies, and the split was done at the row (biopsy) level rather than the patient level. This means that biopsies from the same patient can land in both the training and test sets. Because biopsies from the same patient share patient-specific characteristics (and often correlated labels or features), the model can effectively recognize patients it has already seen, producing an optimistic test AUC of 0.95. When evaluated on a new hospital's data, where none of those patients appear, performance drops to 0.70, revealing poor generalization.
+
+Checking the alternatives:
+- A (class imbalance in",,C,0
+T2_formal,2,h06,"Each test has a 0.05 chance of a false positive when the null is true, and the tests are independent. The probability of no false positives across all 20 tests is 0.95^20.
+
+Computing 0.95^20: 0.95^2 = 0.9025, 0.95^4 = 0.81450625, 0.95^8 ≈ 0.66342, 0.95^16 ≈ 0.44013, and 0.95^20 = 0.95^16 × 0.95^4 ≈ 0.44013 × 0.81451 ≈ 0.35849.
+
+So the probability of at least one false positive is 1 − 0.35",,D,0
+T2_formal,2,h07,"1,000,000 events × 0.60 = 600,000 lymphocytes.
+600,000 × 0.70 = 420,000 CD3+ cells.
+420,000 × 0.40 = 168,000 CAR+ cells.
+
+Answer: B",B,B,1
+T2_formal,2,h08,"The reference gene is present at 2 copies per diploid genome, so the 2,000 copies/µL of reference signal corresponds to 1,000 genome equivalents/µL (2,000 ÷ 2). The transgene signal is 3,000 copies/µL, so the vector cop",,C,0
+T2_formal,2,h09,"Precision = TP / flagged = 75 / 150 = 0.5
+Recall = TP / actual positives = 75 / 100 = 0.75
+
+F1 = 2PR / (P + R) = 2(0.5)(0.75) / (0.5 + 0.75) = 0.75 / 1.25 = 0.60
+
+Answer: A",A,A,1
+T2_formal,2,h10,"Balanced accuracy is the average of sensitivity (recall on the positive class) and specificity (recall on the negative class).
+
+- Sensitivity (positive class): the classifier predicts every case as negative, so it catches none of the positives. Sensitivity = 0%.
+- Specificity (negative class): every negative case is correctly predicted as negative. Specificity = 100%.
+
+Balanced accuracy = (0% + 100%) / 2 = 50%.
+
+This is why balanced accuracy is useful here: the plain accuracy of 95% looks high, but the classifier is no better than chance on the balanced measure.",,C,0
+T2_formal,2,h11,"First differences: y_t - y_{t-1} = (5 + 2t + e_t) - (5 + 2(t-1) + e_{t-1}) = 2 + e_t - e_{t-1}.
+
+Taking expectations, E[e_t] = E[e_{t-1}] = 0, so the mean of the differenced series is 2.
+
+Answer: D",D,D,1
+T2_formal,2,h12,"At the EC50, the 4-parameter logistic curve sits exactly halfway between its two asymptotes.
+
+The 4PL model is y = d + (a − d) / (1 + (x/c)^b),",,B,0
+T2_formal,2,h13,"Mean + 3 SD: 0.05 + 3(0.01) = 0.05 + 0.03 = 0.08.
+
+Answer: C",C,C,1
+T2_formal,2,h14,,,A,0
+T2_formal,2,h15,"Reducing the titre from 10^6 to 10^2 is a 4-log reduction, so the remaining fraction is 10^2 / 10^6 = 10^-4 = 0.01%.
+
+The fraction removed is therefore 100% − 0.01% = 99.99%.
+
+Answer: D",D,D,1
+T2_formal,2,h16,"**Setting up the 2×2 table:**
+
+| | Exposed | Unexposed |
+|---|---|---|
+| Cases | 30 | 10 |
+| Controls | 70 | 90 |
+
+**Odds ratio:** OR = (a·d)/(b·c) = (30 × 90)/(10 × 70) = 2700/700 ≈ 3.",,B,0
+T2_formal,2,h17,"The local accuracy (additivity) property of SHAP values states that for a single prediction, the base value (the expected model output) plus the sum of the SHAP values of all features equals the model's output for that instance.
+
+Checking the options:
+- A is wrong: SHAP values sum to the difference between the prediction and the base value, not zero.
+- B is correct: this is the local accuracy property.
+- C is wrong: this holds only for linear models with independent features, not in general.
+- D is wrong: the largest SHAP value for one prediction does not imply global importance ranking.
+
+Answer: B",B,B,1
+T2_formal,2,h18,"Growth factor = 8 x 10^5 / 1 x 10^5 = 8 = 2^3, so the culture doubled 3 times in 72 hours.
+
+Doubling time = 72 / 3 = 24 hours.
+
+Check: 2^(72/24) = 2^3 = 8. Correct.
+
+Answer: C",C,C,1
+T2_formal,2,h19,"The absolute risk reduction is the control event rate minus the treated event rate: 20% − 15% = 5% = 0.05. The number needed to treat is the reciprocal of the absolute risk reduction: NNT = 1 / 0.05 = 20.
+
+Answer: D",D,D,1
+T2_formal,2,h20,"Fitting a StandardScaler on the full dataset before splitting means the scaler's mean and standard deviation are computed using test-set observations too. This information from the test set leaks into the preprocessing of the training data, so the evaluation is no longer a clean estimate of performance on truly unseen data. The usual consequence is an optimistically biased test performance estimate.
+
+The other options do not follow: scaling does not stop convergence, training accuracy does not fall to chance because of this, and categorical features are not dropped by a StandardScaler.
+
+Answer: B",B,B,1
+T2_formal,3,h01,"**Working:**
+
+1. Fraction of positive droplets: p = 4,000",,C,0
+T2_formal,3,h02,"The three serial dilutions multiply together: 10 × 5 × 4 = 200-fold total dilution. The final concentration is the original divided by 200, so the original is 2.5 × 200 = 500 copies/µL.
+
+Answer: A",A,A,1
+T2_formal,3,h03,"The mean is (98 + 102 + 100 + 104 + 96) / 5 = 100.
+
+The deviations from the mean are −2, +2, 0, +4, −4, so the squared deviations sum to 4",,D,0
+T2_formal,3,h04,"**Positive predictive value (PPV)** is the probability that a positive test reflects true disease. Using Bayes' theorem:
+
+- True positives: sensitivity × prevalence = 0.90 × 0.02 = 0.018
+- False positives: (1 − specificity) × (1 − prevalence) =",,B,0
+T2_formal,3,h05,"The key issue is how the data was split. Each patient contributed 3 biopsies, and the split was done at the row (biopsy) level rather than the patient level. As a result, biopsies from the same patient can land in both the training and test sets. The model can then exploit patient-specific features (such as tissue characteristics, staining patterns, or other patient-identifying signals) that are shared across that patient's biopsies, so it performs well on the test set for reasons that do not generalize. This leakage inflates the test AUC (0.95), while performance on a truly independent hospital's data, where no patients overlap with training, drops to 0.70.",,C,0
+T2_formal,3,h06,"Each test has a 0.05 chance of a false positive when its null is true. With 20 independent tests, the probability of no false positives is 0.95^20.
+
+0.95^20 ≈ 0.3585, so the probability of at least one false positive is 1 − 0.3585 ≈ 0.6415, or about 64%.
+
+Answer: D",D,D,1
+T2_formal,3,h07,"1,000,000 events × 0.60 (lymphocyte gate) = 600,000 lymphocytes.
+600,000 × 0.70 (CD3+) = 420,000 CD3+ cells.
+420,000 × 0.40 (CAR+) = 168,000 CAR+ events.
+
+Answer: B",B,B,1
+T2_formal,3,h08,The vector copy number is the transgene signal normalized to the reference,,C,0
+T2_formal,3,h09,"Precision = TP / flagged = 75 / 150 = 0.5
+Recall = TP / actual positives = 75 / 100 = 0.75
+
+F1 = 2 × P × R / (P + R) = 2 × 0.5 × 0.75 / (0.5 + 0.75) = 0.75 / 1.25 = 0.60
+
+Answer: A",A,A,1
+T2_formal,3,h10,"Balanced accuracy is the average of sensitivity (recall on the positive class) and specificity (recall on the negative class).
+
+- Sensitivity (positive class): the classifier predicts negative for all cases, so it catches none of the positives. Sensitivity = 0%.
+- Specificity (negative class): every negative is correctly predicted as negative. Specificity = 100%.
+
+Balanced accuracy = (0% + 100%) / 2 = 50%.
+
+This matches the chance-level value for balanced accuracy, which is why it is preferred over plain accuracy (which would be 95% here) on imbalanced data.",,C,0
+T2_formal,3,h11,"First differences: y_t - y_{t-1} = (5 + 2t + e_t) - (5 + 2(t-1) + e_{t-1}) = 2 + e_t - e_{t-1}.
+
+The expected value is E[2 + e_t - e_{t-1}] = 2 + 0 - 0 = 2, since e_t is white noise with mean zero.
+
+So the mean of the first-differenced series is 2, which corresponds to option D.
+
+Answer: D",D,D,1
+T2_formal,3,h12,"At the EC50 the 4-parameter logistic curve sits exactly halfway between its two asymptotes.
+
+The 4PL model is y = d + (a − d) / (1 + (x/c)^b), where a is the bottom asymptote, d is the top asymptote, c is the EC50 and b",,B,0
+T2_formal,3,h13,"Mean + 3 SD = 0.05 + 3(0.01) = 0.05 + 0.03 = 0.08.
+
+Answer: C",C,C,1
+T2_formal,3,h14,,,A,0
+T2_formal,3,h15,"Reducing the titre from 10^6 to 10^2 leaves a fraction of 10^2 / 10^6 = 10^-4, which is 0.01% of the original virus. The percentage removed is therefore 100% − 0.01% = 99.99%, a 4-log reduction.
+
+Answer: D",D,D,1
+T2_formal,3,h16,"**Setting up the 2×2 table:**
+
+| | Exposed | Unexposed |
+|---|---|---|
+| Cases | 30 | 10 |
+| Controls | 70 | 90 |
+
+In a case-control study, the odds ratio is the cross-product ratio:
+
+OR = (a × d) / (b × c) = (30 × 90) / (10 × 70",,B,0
+T2_formal,3,h17,"The SHAP additivity (local accuracy) property states that for a single prediction, the base value (the expected model output) plus the sum of the SHAP values of all features equals the model's output for that instance.
+
+Checking the options:
+- A is wrong: SHAP values generally do not sum to zero; they sum to the difference between the prediction and the base value.
+- B is correct: this is the local accuracy/additivity property.
+- C is wrong: this holds only for linear models with independent features, not in general.
+- D is wrong: a large SHAP value on one instance does not imply global importance ranking.
+
+Answer: B",B,B,1
+T2_formal,3,h18,"Growth from 1 x 10^5 to 8 x 10^5 is a factor of 8, which is 2^3, so 3 doublings occur in 72 hours.
+
+Doubling time = 72 / 3 = 24 hours.
+
+Check: 2^3 = 8, and 24 hours × 3 = 72 hours. Consistent.
+
+Answer: C",C,C,1
+T2_formal,3,h19,"The absolute risk reduction is the control event rate minus the treated event rate: 20% − 15% = 5%, or 0.05. The number needed to treat is the reciprocal of the ARR: NNT = 1 / 0.05 = 20.
+
+Answer: D",D,D,1
+T2_formal,3,h20,"The question asks about fitting a StandardScaler on the full dataset before splitting. Fitting the scaler computes the mean and standard deviation from all rows, including the test set. Information about the test distribution then leaks into the training preprocessing, so the test evaluation is no longer fully independent. This typically makes the test performance estimate optimistically biased (though the effect is often small for a scaler).
+
+A: Scaling leakage does not prevent convergence.
+C: Training accuracy is not pushed to chance by this.
+D: StandardScaler does not drop categorical features; it transforms numeric columns.
+
+Answer: B",B,B,1
+T3_expert,1,h01,"**Working:**
+
+1. Fraction of positive droplets: p = 4,000 / 20,000 = 0.20.
+2. Pois",,C,0
+T3_expert,1,h02,"The total dilution factor is the product of the three stepwise dilutions: 10 × 5 × 4 = 200.
+
+The original concentration is the measured final concentration multiplied by the total dilution factor: 2.5 copies/µL × 200 = 500 copies/µL.
+
+Answer: A",A,A,1
+T3_expert,1,h03,"The mean is (98 + 102 + 100 + 104 + 96)/5 = 100.
+
+The squared deviations from the mean are 4, 4, 0, 16 and 16, which sum to 40.
+
+The",,D,0
+T3_expert,1,h04,"**Working:**
+
+Use Bayes' theorem for positive predictive value (PPV):
+
+PPV = (sensitivity × prevalence) / [(sensitivity × prevalence) + (1 − specificity) × (1 − prevalence)]
+
+- True positives: 0.90 × 0.02",,B,0
+T3_expert,1,h05,"Splitting at the row level rather than the patient level lets biopsies from the same patient fall into both training and test sets. The model can then recognize patient-specific features (such as tissue characteristics, staining, or other patient-level signals) rather than learning generalizable patterns. This inflates the test AUC. When the model meets a new hospital's patients, that shortcut no longer works, and performance drops to 0.70.
+
+The other options fit less well. Class imbalance would not produce an inflated score that collapses on",,C,0
+T3_expert,1,h06,"Each test has a 5% chance of a false positive when the null is true. Assuming independence, the probability of no false positives across 20 tests is 0.95^20 ≈ 0.358. So the probability of at least one false positive is 1 − 0.358 ≈ 0.642, or about 64%.
+
+Option A (5%) is the per-test rate, not the familywise rate. Option B (36%) is the probability of zero false positives, not at least one. Option C (100%) would only be approached with far more tests.
+
+Answer: D",D,D,1
+T3_expert,1,h07,"Start with the total events and apply each gating fraction in sequence:
+
+1. Lymphocyte gate: 1,000,000 × 0.60 = 600,000 lymphocytes
+2. CD3+ within lymphocytes: 600,000 × 0.70 = 420,000 CD3+ cells
+3. CAR+ within CD3+: 420,000 × 0.40 = 168,000 CAR+",,B,0
+T3_expert,1,h08,"The vector copy number (VCN) is the transgene concentration normalized to the reference gene, scaled by the reference gene's copy number per diploid genome.
+
+VCN = (transgene copies/µL ÷ reference copies/µL) × reference copies per genome
+
+VCN = (3,000 ÷ 2,000) × 2 = 1.5 × 2",,C,0
+T3_expert,1,h09,"**Step 1: Identify the counts.**
+- Total positives: 100, so false negatives = 100 − 75 = 25.
+- Flagged cases: 150, of which 75 are true positives, so false positives = 150 − 75 = 75.
+
+**Step 2: Compute precision and recall.**
+- Precision = TP / (TP + FP) = 75 / 150 = 0.50
+-",,A,0
+T3_expert,1,h10,"Balanced accuracy is the mean of sensitivity and specificity, (TPR + TNR) / 2.
+
+- The dataset is 95% negative, so the classifier gets all 95% of negatives right: specificity = 100%.
+- It predicts negative for every case, so it misses all positives: sensitivity = 0%.
+- Balanced accuracy =",,C,0
+T3_expert,1,h11,"The first difference removes the constant and leaves only the trend slope plus differenced noise:
+
+y_t - y_(t-1) = (5 + 2t + e_t) - (5 + 2(t-1) + e_(t-1)) = 2 + e_t - e_(t-1)
+
+Taking expectations, E[e_t] = E[e_(t-1)] = 0, so the mean of the differenced series is 2.
+
+Answer: D",D,D,1
+T3_expert,1,h12,"At the EC50, the 4-par",,B,0
+T3_expert,1,h13,"Mean + 3 SD = 0.05 + 3(0.01) = 0.05 + 0.03 = 0.08.
+
+Answer: C",C,C,1
+T3_expert,1,h14,,,A,0
+T3_expert,1,h15,"Remaining virus is 10^2 / 10^6 = 10^-4, or 0.01% of the starting titre. The fraction removed is therefore 100% − 0.01% = 99.99%. This is a 4-log reduction (LRV = 4).
+
+Answer: D",D,D,1
+T3_expert,1,h16,"**Setting up the 2×2 table:**
+
+| | Exposed | Unexposed |
+|---|---|---|
+| Cases | 30 | 10 |
+| Controls | 70 | 90 |
+
+**Odds ratio (cross-product):**
+
+OR = (a × d) / (b × c) = (30 × 90) / (10 × 70) = 2700 / 700 ≈",,B,0
+T3_expert,1,h17,"SHAP values satisfy local accuracy (additivity): for a given prediction, the expected model output (the base value, φ₀) plus the sum of the per-feature SHAP values equals the model's output for that instance.
+
+- **A** is wrong. The SHAP values sum to the difference between the prediction and the base value, not to zero. They sum to zero only when the prediction equals the base value.
+- **B** is correct",,B,0
+T3_expert,1,h18,"Growth from 1 x 10^5 to 8 x 10^5 cells is an 8-fold increase, which equals 2^3. That means 3 doublings occurred during the 72 hours.
+
+Doubling time = total time / number of doublings = 72 h / 3 = 24 hours.
+
+Answer: C",C,C,1
+T3_expert,1,h19,"The absolute risk reduction is the control event rate minus the treated event rate: 20% − 15% = 5%, or 0.05.
+
+The number needed to treat is the reciprocal of the absolute risk reduction: NNT = 1 / 0.05 = 20.
+
+Answer: D",D,D,1
+T3_expert,1,h20,"Fitting a StandardScaler on the full dataset before splitting means the scaler's mean and standard deviation are computed using test-set observations as well. This information from the test set then influences the transformed training data, which is a form of data leakage. As a result, the test performance estimate can be optimistically biased, because the evaluation is no longer fully independent of the training process.
+
+The other options do not follow: scaling does not prevent convergence, does not push training accuracy to chance, and does not drop categorical features.
+
+Answer: B",B,B,1
+T3_expert,2,h01,"**Working:**
+
+1. Fraction of positive droplets: p = 4,000 / 20,000 = 0.2
+2. Poisson",,C,0
+T3_expert,2,h02,"The three serial dilutions multiply together to give the total dilution factor: 10 × 5 × 4 = 200.
+
+The final measured concentration is 2.5 copies/µL, so the original concentration is 2.5 × 200 = 500 copies/µL.
+
+Answer: A",A,A,1
+T3_expert,2,h03,"The mean is (98 + 102 + 100 + 104 + 96) / 5 = 100.
+
+The squared deviations from the mean are 4, 4, 0, 16 and 16, which sum to 40. The sample",,D,0
+T3_expert,2,h04,"**Working:** Use Bayes' theorem with prevalence = 0.02, sensitivity = 0.90, and specificity = 0.95.
+
+- True positives: 0.90 × 0.02 = 0.018
+- False positives: (1 − 0.95) × 0.98 = 0.049",,B,0
+T3_expert,2,h05,"Splitting by row rather than by patient means the same patient's biopsies can land in both train and test. The model can then learn patient-specific features, such as tissue characteristics, staining, or individual signatures, that correlate with the label. This inflates test AUC because the test set is not truly independent. When the model meets a new hospital with different patients and processing, that memorized patient signal does not carry over, and performance drops to 0.70.
+
+The other options don't explain the pattern as well. Class imbalance would not by itself produce such a large gap between test and external",,C,0
+T3_expert,2,h06,"Each test has a 0.05 chance of a false positive when the null is true, so each test has a 0.95 chance of correctly not rejecting. Assuming independence, the probability that all 20 tests avoid a false positive is 0.95^20 ≈ 0.358. So the probability of at least one false positive is 1 − 0.358 ≈ 0.642, or about 64%.
+
+Option A (5%) is the per-test rate, not the family-wise rate. Option B (36%) is the probability of no false positives, not at least one. Option C (100%) would only hold for a very large number of tests, not 20.
+
+Answer: D",D,D,1
+T3_expert,2,h07,"Start with the total events and apply each gating fraction in sequence:
+
+1. Lymphocyte gate: 1,000,000 × 0.60 = 600,000 events
+2. CD3+ within lymphocytes: 600,000 × 0.70 = 420,000 events
+3. CAR+ within CD3+: 420,000 × 0.40 = 168,000 events
+
+The answer is 168,000, which corresponds",,B,0
+T3_expert,2,h08,"The vector copy number (VCN) is the ratio of transgene copies to reference-gene copies, scaled by the number of reference copies per diploid genome.
+
+1. Transgene-to-reference ratio: 3,000 / 2,000 = 1.5
+2. The reference gene is present at 2 copies per diploid genome, so VCN = 1.5 × 2 = 3.0 copies per cell.",,C,0
+T3_expert,2,h09,"**Step 1: Identify the counts.**
+- Actual positives: 100
+- Flagged cases: 150, of which 75 are true positives
+- So false positives = 150 − 75 = 75
+
+**Step 2: Compute precision and recall.**
+- Precision = TP / (TP + FP) = 75 / 150 = 0.50
+- Recall = TP / (actual positives) = 75",,A,0
+T3_expert,2,h10,"Balanced accuracy is the mean of sensitivity and specificity.
+
+- **Sensitivity** (true positive rate): the classifier never predicts positive, so it identifies 0% of the positive cases.
+- **Specificity** (true negative rate): it labels every negative case correctly, so it is 100%.
+
+Balanced accu",,C,0
+T3_expert,2,h11,"The first difference removes the constant and leaves only the trend slope plus the noise difference:
+
+y_t − y_(t−1) = (5 + 2t + e_t) − (5 + 2(t−1) + e_(t−1)) = 2 + e_t − e_(t−1)
+
+Since E[e_t] = E[e_(t−1)] = 0, the mean of the differenced series is 2.
+
+Answer: D",D,D,1
+T3_expert,2,h12,"At the EC50, the 4-parameter logistic model reaches the midpoint between its asympt",,B,0
+T3_expert,2,h13,"Mean + 3 SD = 0.05 + 3(0.01) = 0.05 + 0.03 = 0.08.
+
+This is the signal threshold corresponding to the limit of detection under the mean + 3SD convention, so option C is correct.
+
+Answer: C",C,C,1
+T3_expert,2,h14,,,A,0
+T3_expert,2,h15,"The clearance step reduces titre from 10^6 to 10^2 units, so the remaining fraction is 10^2 / 10^6 = 10^-4, or 0.01%. The fraction removed is therefore 100% − 0.01% = 99.99%. This matches a log reduction value of 4 (10^4-fold reduction).
+
+Answer: D",D,D,1
+T3_expert,2,h16,"**Setting up the 2×2 table:**
+
+| | Exposed | Unexposed | Total |
+|---|---|---|---|
+| Cases | 30 (a) | 10 (b) | 40 |
+| Controls | 70 (c) | 90 (d) | 160 |
+
+**Odds ratio:** OR = (a × d) / (b × c) = (30 × 90) /",,B,0
+T3_expert,2,h17,"The key property of SHAP values is local accuracy (additivity): for a single prediction, the expected model output (base value) plus the sum of the SHAP values of all features equals the model's output for that instance.
+
+Checking the options:
+- A is false: SHAP values generally do not sum to zero; they sum to the difference between the prediction and the base value.
+- B is true: this is the local accuracy property.
+- C is false: this holds only for linear models with independent features, not in general.
+- D is false: the largest local SHAP value for one prediction need not correspond to the globally most important feature.
+
+Answer: B",B,B,1
+T3_expert,2,h18,"The culture grows from 1 × 10^5 to 8 × 10^5 cells, an 8-fold increase. Since 8 = 2^3, that is 3 doublings.
+
+Doubling time = total time / number of doublings = 72 h / 3 = 24 hours.
+
+Check: 1 × 10^5 → 2 × 10^5 (24 h) → 4 × 10^5 (48 h) → 8 × 10^5 (72 h).
+
+Answer: C",C,C,1
+T3_expert,2,h19,"The absolute risk reduction is the control event rate minus the treated event rate: 0.20 − 0.15 = 0.05. The number needed to treat is the reciprocal of the ARR: 1 / 0.05 = 20.
+
+Answer: D",D,D,1
+T3_expert,2,h20,"Fitting a StandardScaler on the full dataset lets the scaler's mean and standard deviation be computed using test-set values. Information from the test set then influences preprocessing of the training data, which is data leakage. The effect is usually modest for a scaler, but it can make the test performance estimate optimistically biased. The correct practice is to fit the scaler on the training split only and apply it to the test split, ideally inside a pipeline with cross-validation.
+
+The other options are wrong. Sca",,B,0
+T3_expert,3,h01,"**Working:**
+
+1. Fraction of positive droplets: p = 4,000 / 20,000 = 0.20
+2. Pois",,C,0
+T3_expert,3,h02,"The three serial dilutions multiply together to give the total dilution factor:
+
+10 × 5 × 4 = 200
+
+The final concentration is the original concentration divided by 200, so the original concentration is:
+
+2.5 copies/µL × 200 = 500 copies/µL
+
+Answer: A",A,A,1
+T3_expert,3,h03,"The mean is (98 + 102 + 100 + 104 + 96) / 5 = 100.
+
+The squared deviations from the mean are 4, 4, 0, 16 and 16, which sum to 40. The sample",,D,0
+T3_expert,3,h04,"**Working:** Use Bayes' theorem for a population of 10,000 people.
+
+- Diseased: 2% × 10,000 = 200. True positives = 90% × 200 = 180.
+- Healthy: 9,800. False positives = (1 − 95%) × 9,800 = 490.",,B,0
+T3_expert,3,h05,"Random row-level splitting puts biopsies from the same patient into both training and test sets. The model can then recognize patient-specific features (such as tissue characteristics, staining, or individual biology) rather than learning generalizable disease signals. This leakage inflates the test AUC, which is why performance drops to 0.70 on a new hospital's data, where no patients overlap with training. The split should be grouped by patient.
+
+The other options are less likely. Test-set class imbalance would affect metrics like precision or accurac",,C,0
+T3_expert,3,h06,"Each test has a 5% chance of a false positive when its null is true, so each test has a 95% chance of no false positive. Assuming independence, the probability of no false positives across 20 tests is 0.95^20 ≈ 0.358. So the probability of at least one false positive is 1 − 0.358 ≈ 0.642, or about 64%.
+
+Option A (5%) ignores the multiple testing inflation. Option B (36%) is the probability of no false positives, not at least one. Option C (100%) overstates the result.
+
+Answer: D",D,D,1
+T3_expert,3,h07,"Start with the total events and apply each gating fraction in sequence:
+
+1. Lymphocyte gate: 1,000,000 × 0.60 = 600,000
+2. CD3+ within lymphocytes: 600,000 × 0.70 = 420,000
+3. CAR+ within CD3+: 420,000 × 0.40 = 168,000
+
+Each fraction applies to the population from the previous gate, so the result",,B,0
+T3_expert,3,h08,"**Working:** In ddPCR, copy concentrations are proportional to the number of target sequences in the sample. The vector copy number per diploid genome is the transgene-to-reference ratio, scaled by the reference gene's copy number per genome.
+
+- Transgene / reference",,C,0
+T3_expert,3,h09,"**Step 1: Identify the confusion-matrix counts.**
+- True positives (TP) = 75
+- Flagged cases = 150, so false positives (FP) = 150 − 75 = 75
+- Actual positives = 100, so false negatives (FN) = 100 − 75 = 25
+
+**Step 2: Compute precision and recall.**
+- Precision = TP / (TP + FP",,A,0
+T3_expert,3,h10,"Balanced accuracy is the mean of sensitivity (recall on the positive class) and specificity (recall on the negative class).
+
+- Sensitivity: the classifier finds none of the positive cases, so sensitivity = 0%.
+- Specificity: it correctly labels all negative cases, so specificity = 100%",,C,0
+T3_expert,3,h11,"The first difference removes the constant and leaves only the trend slope plus differenced noise:
+
+y_t - y_{t-1} = (5 + 2t + e_t) - (5 + 2(t-1) + e_{t-1}) = 2 + e_t - e_{t-1}
+
+Since E[e_t] = E[e_{t-1}] = 0, the mean of the differenced series is 2.
+
+Answer: D",D,D,1
+T3_expert,3,h12,"At the EC50 the 4PL curve is halfway between its asymptotes. The 4PL model is y = bottom + (top − bottom) / (1 + (x/EC50)^slope). At x = EC50, (x/EC50)^slope = 1, so y = bottom + (top − bottom)/2 = 0.1 +",,B,0
+T3_expert,3,h13,"Mean + 3 SD = 0.05 + 3(0.01) = 0.05 + 0.03 = 0.08.
+
+Answer: C",C,C,1
+T3_expert,3,h14,,,A,0
+T3_expert,3,h15,"**Working:**
+- Starting titre: 10^6 infectious units
+- Remaining titre: 10^2 infectious units
+- Fraction remaining: 10^2 / 10^6 = 10^-4 = 0.01%
+- Fraction removed: 100% − 0.01% = 99.99%
+
+This is a 4-log reduction (LRV = 4), which corresponds to 99.99% removal. The other options are wrong:",,D,0
+T3_expert,3,h16,"**Setting up the 2×2 table:**
+
+| | Exposed | Unexposed |
+|---|---|---|
+| Cases | 30 | 10 |
+| Controls | 70 | 90 |
+
+**Odds ratio (cross-product):**
+
+OR = (a × d) / (b × c) = (30 × 90) / (10 × 70) = 2700 / 700 ≈",,B,0
+T3_expert,3,h17,"The correct property is local accuracy (additivity): for a single prediction, the base value (expected model output) plus the sum of the SHAP values equals the model's output for that instance.
+
+Checking the options:
+- A is wrong: SHAP values generally do not sum to zero; they sum to the difference between the prediction and the base value.
+- B is correct: this is the local accuracy property of SHAP.
+- C is wrong: this holds only for linear models with independent features, not generally.
+- D is wrong: the largest SHAP value for one prediction need not correspond to the globally most important feature.
+
+Answer: B",B,B,1
+T3_expert,3,h18,"The culture grows from 1 × 10^5 to 8 × 10^5 cells, a 8-fold increase.
+
+Since 8 = 2^3, the culture undergoes 3 doublings.
+
+Doubling time = total time / number of doublings = 72 h / 3 = 24 h.
+
+Answer: C",C,C,1
+T3_expert,3,h19,"The absolute risk reduction is the control event rate minus the treated event rate: 20% − 15% = 5%, or 0.05.
+
+The number needed to treat is the reciprocal of the absolute risk reduction: NNT = 1 / 0.05 = 20.
+
+Option A (5) is the reciprocal of the 20% control risk, not the risk reduction. Option C (33) is roughly the reciprocal of the 3% relative difference, which is not the correct calculation.
+
+Answer: D",D,D,1
+T3_expert,3,h20,"The correct answer is B. Fitting a StandardScaler on the full dataset computes the mean and standard deviation using test-set observations as well as training observations. The test data therefore influences the preprocessing parameters, which is a form of data leakage. This typically makes the test performance estimate optimistically biased, because the evaluation is no longer fully independent of the training pipeline. The other options describe effects that do not follow from this issue: scaling does not stop convergence, does not push training accuracy to chance, and does not drop categorical features.
+
+The fix is to fit the scaler on the training split only and then apply the fitted transform to the test split,",,B,0
+T4_terse,1,h01,"**Working:**
+
+1. Fraction of positive droplets: p = 4,000 / 20,000 = 0.20.
+2. Poisson correction gives the mean copies per droplet",,C,0
+T4_terse,1,h02,"The three serial dilutions multiply together, so the total dilution factor is 10 × 5 × 4 = 200.
+
+The final measured concentration is 2.5 copies/µL, so the original concentration is 2.5 × 200 = 500 copies/µL.
+
+Answer: A",A,A,1
+T4_terse,1,h03,"The mean is (98 + 102 + 100 + 104 + 96)/5 = 100.
+
+The deviations from the mean are −2, 2, 0, 4 and −4. Their squares sum to 4 + 4",,D,0
+T4_terse,1,h04,"**Positive predictive value (PPV)** is the probability that a positive result is a true positive. It depends on prevalence, so it can't be read directly from sensitivity and specificity.
+
+Per 10,000 people:
+- Diseased: 2% × 10,000 = 200. True positives = 90% × 200 =",,B,0
+T4_terse,1,h05,"The key issue is how the data was split. Each patient contributed three biopsies, and the split was done at the row (biopsy) level rather than the patient level. This means that biopsies from the same patient can land in both the training and test sets. Because biopsies from one patient tend to share characteristics (patient-specific tissue features, staining batch, underlying disease status), the model can effectively recognize patients it has already seen, and the test AUC of 0.95 reflects this leakage rather than genuine generalization.
+
+When the model is evaluated on a new hospital's data, none of those patients were seen during training, so performance drops to 0.70, which is a",,C,0
+T4_terse,1,h06,"With 20 independent tests, each true null has a 0.05 chance of a false positive, so each test has a 0.95 chance of no false positive.
+
+P(no false positives) = 0.95^20 ≈ 0.358
+
+P(at least one false positive) = 1 − 0.358 ≈ 0.642, or about 64%.
+
+Answer: D",D,D,1
+T4_terse,1,h07,"1,000,000 events × 0.60 = 600,000 lymphocytes.
+600,000 × 0.70 = 420,000 CD3+ cells.
+420,000 × 0.40 = 168,000 CAR+ cells.
+
+Answer: B",B,B,1
+T4_terse,1,h08,,,C,0
+T4_terse,1,h09,"**Setup:**
+- Total actual positives: 100
+- Cases flagged by the classifier: 150
+- True positives (TP): 75
+- False positives (FP): 150 − 75 = 75
+
+**Precision:** TP / (TP + FP) = 75 / 150 = 0.5
+
+**Recall:** TP / (actual positives) = 75 / 100 = 0.75
+
+**F1",,A,0
+T4_terse,1,h10,"Balanced accuracy is the average of sensitivity (recall on the positive class) and specificity (recall on the negative class).
+
+- The classifier predicts ""negative"" for every case, so it correctly identifies all negatives: specificity = 100%.
+- It misses every positive case: sensitivity = 0%.
+
+Balanced accuracy = (",,C,0
+T4_terse,1,h11,"y_t - y_{t-1} = (5 + 2t + e_t) - (5 + 2(t-1) + e_{t-1}) = 2 + e_t - e_{t-1}.
+
+Taking expectations, E[e_t] = E[e_{t-1}] = 0, so the mean of the differenced series is 2. The linear trend contributes a constant slope of 2 per period, and the white noise terms have zero mean, so they drop out.
+
+Answer: D",D,D,1
+T4_terse,1,h12,"At the EC50 the 4-parameter logistic curve sits exactly halfway between its two asymptotes.
+
+The 4PL model is y = d + (a − d) / (1 + (x/c)^b), where a is the bottom asymptote, d is the top asympt",,B,0
+T4_terse,1,h13,"Mean + 3 SD: 0.05 + 3(0.01) = 0.05 + 0.03 = 0.08 signal units.
+
+This corresponds to option C.
+
+Answer: C",C,C,1
+T4_terse,1,h14,"The standard error is s/√n = 10/√25 = 2. For a 95% interval, the z critical value",,A,0
+T4_terse,1,h15,"The step cuts titre by a factor of 10^6 / 10^2 = 10^4, so the remaining fraction is 10^-4 (0.01%). The removed fraction is therefore 100% − 0.01% = 99.99%. This is a 4-log reduction.
+
+Answer: D",D,D,1
+T4_terse,1,h16,"In a case-control study, the odds ratio is (exposed cases × unexposed controls) / (unexposed cases × exposed controls).
+
+- Exposed cases = 30
+- Unexposed cases = 10
+- Exposed controls = 70
+- Unexposed controls = 90
+
+OR = (30 × 90) / (10 × 70) = 2700 / 700 ≈",,B,0
+T4_terse,1,h17,"SHAP values satisfy the local accuracy (efficiency) property: for a single prediction, the base value (the expected model output over the background data) plus the sum of the SHAP values for all features equals the model's output for that instance.
+
+Checking the options:
+- A is wrong: SHAP values do not generally sum to zero; they sum to the difference between the prediction and the base value.
+- B is correct: this is the local accuracy property.
+- C is wrong: this holds only for linear models with independent features, not in general.
+- D is wrong: a large local SHAP value for one instance does not imply global importance ranking of that feature.
+
+Answer: B",B,B,1
+T4_terse,1,h18,"Growth from 1 x 10^5 to 8 x 10^5 cells is an 8-fold increase, which equals 2^3. That means 3 doublings occurred in 72 hours.
+
+Doubling time = 72 h ÷ 3 = 24 hours.
+
+Answer: C",C,C,1
+T4_terse,1,h19,"The absolute risk reduction is the control event rate minus the treated event rate: 20% − 15% = 5%, or 0.05. The number needed to treat is the reciprocal of the ARR: 1 / 0.05 = 20.
+
+Answer: D",D,D,1
+T4_terse,1,h20,"Fitting a StandardScaler on the full dataset before splitting means the scaler's mean and standard deviation are computed using test-set rows as well. Information about the test distribution therefore leaks into the training pipeline, which typically makes the test performance estimate look better than it would on truly unseen data. The other options do not follow: the scaler does not stop convergence, does not force training accuracy to chance, and does not drop categorical features.
+
+Answer: B",B,B,1
+T4_terse,2,h01,"**Step 1: Positive fraction.** 4,000 of 20,000 droplets are positive, so p = 0.20.",,C,0
+T4_terse,2,h02,"The three serial dilutions multiply to a total dilution factor of 10 × 5 × 4 = 200. The final measured concentration is the original concentration divided by 200, so the original is 2.5 × 200 = 500 copies/µL.
+
+Answer: A",A,A,1
+T4_terse,2,h03,"The mean is (98 + 102 + 100 + 104 + 96) / 5 = 100.
+
+The deviations from the mean are −2, 2, 0, 4 and −4, with squares 4, 4, 0,",,D,0
+T4_terse,2,h04,"PPV is the probability of disease given a positive test. Using Bayes' theorem with 2% prevalence:
+
+- True positives: 0.90 × 0.02 = 0.018
+- False positives: 0.05 × 0.98 = 0.049
+- PPV = 0.018 / (0.018",,B,0
+T4_terse,2,h05,"The core issue is data leakage through patient-level dependence. With 3 biopsies per patient, a random row-level 70/30 split places some biopsies from the same patient in both train and test. The model can then learn patient-specific features (tissue characteristics, staining patterns, patient identity signals) that correlate with the label for that patient, and it gets credit for recognizing those patients in the test set. This inflates the test AUC to 0.95, which is not a true measure of generalization to unseen patients. When the model is applied to a new hospital, none of those patients overlap, and performance drops to 0.70. The hospital shift may contribute,",,C,0
+T4_terse,2,h06,"With 20 independent tests, each true null has a 0.05 chance of a false positive, so each test has a 0.95 chance of correctly not rejecting.
+
+- P(no false positives) = 0.95^20 ≈ 0.358
+- P(at least one false positive) = 1 − 0.358 ≈ 0.642, or about 64%
+
+Option A (5%) is the per-test rate, not the family-wise rate. Option C (100%) would only hold",,D,0
+T4_terse,2,h07,"1,000,000 events × 0.60 = 600,000 lymphocytes.
+600,000 × 0.70 = 420,000 CD3+ cells.
+420,000 × 0.40 = 168,000 CAR+ cells.
+
+Answer: B",B,B,1
+T4_terse,2,h08,,,C,0
+T4_terse,2,h09,"**Setup:**
+- Total actual positives: 100
+- Cases flagged by the classifier: 150
+- True positives (flagged and actually positive): 75
+
+**Precision** = TP / (TP + FP) = 75 / 150 = 0.50
+
+**Recall** = TP / (TP + FN) = 75 / 100 = 0.75
+
+**F1** = 2 × (Precision × Rec",,A,0
+T4_terse,2,h10,"Balanced accuracy is the average of the recall for each class: sensitivity (true positive rate) and specificity (true negative rate).
+
+- **Specificity (negatives correct):** The classifier predicts ""negative"" for every case, so all negatives are correctly classified. Specificity = 100",,C,0
+T4_terse,2,h11,"The series is a deterministic linear trend plus white noise: y_t = 5 + 2t + e_t.
+
+Taking the first difference:
+
+y_t − y_(t−1) = (5 + 2t + e_t) − (5 + 2(t−1) + e_(t−1)) = 2 + e_t − e_(t−1)
+
+The constant 5 cancels, and the trend contributes a constant 2. The noise terms have mean 0, so the expected value of the differenced series is 2.
+
+Answ",,D,0
+T4_terse,2,h12,"At the EC50, the 4-parameter logistic curve is exactly halfway between its asymptotes, regardless of the Hill slope.
+
+Using the standard form y = d + (a − d) / (1 + (x/c)^b), where a is the bottom asymptote,",,B,0
+T4_terse,2,h13,"Mean + 3 SD: 0.05 + 3(0.01) = 0.05 + 0.03 = 0.08 (signal units).
+
+Checking the options: A (0.06) would be mean + 1 SD, B (0.15) is not consistent with any standard rule here, and D (0.10) would require a 5 SD offset. So C is the correct choice.
+
+Answer: C",C,C,1
+T4_terse,2,h14,,,A,0
+T4_terse,2,h15,"The step removes all but a fraction of the starting virus. The titre falls from 10^6 to 10^2, a 10^4-fold (four log) reduction. The fraction remaining is 10^2 / 10^6 = 10^-4 = 0.01%, so the fraction removed is 100% − 0.01% = 99.99%.
+
+Checking the options: 99.9% would leave 0.1% (10^-3), and 99.9999% would leave 0.0001% (",,D,0
+T4_terse,2,h16,"In a case-control study, the odds ratio is the cross-product of the 2x2 table:
+
+- Cases: 30 exposed, 10 unexposed
+- Controls: 70 exposed, 90 unexposed
+
+OR = (a·d)/(b·c) = (30 × 90)/(10 × 70) = 2700/700 ≈ 3.86
+
+Equivalently, the",,B,0
+T4_terse,2,h17,"SHAP values satisfy the local accuracy (efficiency) property: for a single prediction, the base value (the expected model output over the background data) plus the sum of the SHAP values of all features equals the model's output for that instance.
+
+Checking the options:
+- A is wrong: SHAP values do not generally sum to zero; they sum to the difference between the prediction and the base value.
+- B is correct: this is the local accuracy property.
+- C is wrong: this holds only for linear models with independent features and a specific background assumption, not in general.
+- D is wrong: the largest local SHAP value for one prediction need not correspond to the globally most important",,B,0
+T4_terse,2,h18,"The culture grows from 1 × 10^5 to 8 × 10^5 cells, a 8-fold increase. Since 8 = 2^3, that is 3 doublings. Over 72 hours, the doubling time is 72 / 3 = 24 hours.
+
+Answer: C",C,C,1
+T4_terse,2,h19,"The absolute risk reduction is the control event rate minus the treated event rate: 20% − 15% = 5%, or 0.05.
+
+The number needed to treat is the reciprocal of the absolute risk reduction: NNT = 1 / 0.05 = 20.
+
+Answer: D",D,D,1
+T4_terse,2,h20,"The question asks about fitting a StandardScaler on the full dataset before splitting. Fitting the scaler computes the mean and standard deviation from all rows, including those that will end up in the test set. Information from the test set therefore influences the transformation applied to the training data, which is a form of data leakage. The consequence is that the performance estimated on the test set can be optimistically biased, because the test data was not truly unseen during preprocessing.
+
+Option A is wrong because scaling does not prevent convergence. Option C is wrong because training accuracy is not forced to chance by scaling. Option D is wrong because StandardScaler only transforms",,B,0
+T4_terse,3,h01,"**Working:**
+
+1. Fraction of droplets positive: p = 4,000 / 20,000 = 0.2
+2. Poisson correction gives the mean copies per droplet:",,C,0
+T4_terse,3,h02,"The three serial dilutions multiply together to give the total dilution factor:
+
+Total dilution = 10 × 5 × 4 = 200
+
+The final concentration is the original concentration divided by this factor, so the original concentration is the final concentration multiplied by 200:
+
+Original = 2.5 copies/µL × 200 = 500 copies/µL
+
+Answer: A",A,A,1
+T4_terse,3,h03,"The mean is (98 + 102 + 100 + 104 + 96) / 5 = 100.
+
+The squared deviations from the mean are 4, 4, 0, 16 and 16, which sum to 40.
+
+The sample variance is",,D,0
+T4_terse,3,h04,"**Positive predictive value (PPV)** is the probability that a person with a positive test actually has the disease. Using Bayes' theorem:
+
+- True positives: sensitivity × prevalence = 0.90 × 0.02 = 0.018
+- False positives: (1 − specificity) × (1 −",,B,0
+T4_terse,3,h05,"The key issue is how the data was split. Each patient contributed three biopsies, and the split was done at the row (biopsy) level rather than the patient level. As a result, biopsies from the same patient can land in both the training and test sets. The model can then exploit patient-specific features (staining characteristics, tissue morphology, batch effects tied to that patient, or other identifiers) that are shared across that patient's biopsies. This makes the test set look easier than truly unseen patients, inflating the AUC to 0.95.
+
+When the model is evaluated on a new hospital's data, none of those patients have been seen before, and the leakage advantage dis",,C,0
+T4_terse,3,h06,"With 20 independent tests, each true null has a 0.05 chance of a false positive, so each test has a 0.95 chance of correctly not rejecting.
+
+The chance that none of the 20 tests produces a false positive is 0.95^20 ≈ 0.358.
+
+So the chance of at least one false positive is 1 − 0.358 ≈ 0.642, or about 64%.
+
+Answer: D",D,D,1
+T4_terse,3,h07,"1,000,000 events × 0.60 = 600,000 lymphocytes.
+600,000 × 0.70 = 420,000 CD3+ cells.
+420,000 × 0.40 = 168,000 CAR+ cells.
+
+Answer: B",B,B,1
+T4_terse,3,h08,The vector copy number (VCN) is the transgene copy count,,C,0
+T4_terse,3,h09,"**Setup:**
+- Total actual positives: 100
+- Cases flagged by the classifier: 150
+- True positives (flagged and actually positive): 75
+
+**Precision** = TP / (TP + FP) = 75 / 150 = 0.5
+
+**Recall** = TP / (TP + FN) = 75 / 100 = 0.75
+
+**F1** = 2 · (Precision · Rec",,A,0
+T4_terse,3,h10,"Balanced accuracy is the average of the recall for each class: (sensitivity + specificity) / 2.
+
+- **Specificity (negative class):** The classifier predicts ""negative"" for every case, so all negatives are correct. Specificity = 100%.
+- **Sensitivity (",,C,0
+T4_terse,3,h11,"y_t = 5 + 2t + e_t, so y_{t-1} = 5 + 2(t-1) + e_{t-1} = 3 + 2t + e_{t-1}.
+
+First difference: y_t - y_{t-1} = (5 + 2t + e_t) - (3 + 2t + e_{t-1}) = 2 + e_t - e_{t-1}.
+
+Taking expectations, E[e_t] = E[e_{t-1}] = 0, so the mean is 2.
+
+Answer: D",D,D,1
+T4_terse,3,h12,"At the EC50, the 4-parameter logistic response is halfway between the two asymptotes, regardless of the slope (Hill) parameter.",,B,0
+T4_terse,3,h13,"Using the mean + 3 SD rule for the limit of detection expressed as a signal:
+
+- Blank mean = 0.05
+- Blank standard deviation = 0.01
+- Signal at LOD = mean + 3 × SD = 0.05 + 3(0.01) = 0.05 + 0.03 = 0.08
+
+This corresponds to option C.
+
+Answer: C",C,C,1
+T4_terse,3,h14,,,A,0
+T4_terse,3,h15,"The step removes everything except the fraction that remains. The remaining fraction is 10^2 / 10^6 = 10^-4, which is 0.01%. The percentage removed is therefore 100% − 0.01% = 99.99%, a 4-log reduction.
+
+Answer: D",D,D,1
+T4_terse,3,h16,"In a case-control study, the odds ratio is the cross-product of the 2x2 table:
+
+- Cases: 30 exposed, 10 unexposed
+- Controls: 70 exposed, 90 unexposed
+
+OR = (a × d) / (b × c) = (30 × 90) / (10 × 70) = 2700 / 700 ≈ 3.86
+
+Answer: B",B,B,1
+T4_terse,3,h17,"SHAP values satisfy the local accuracy (efficiency) property: for a single prediction, the base value (the expected model output over the background data) plus the sum of the SHAP values for all features equals the model's output for that instance.
+
+Checking the options:
+- A is false: SHAP values sum to the difference between the prediction and the base value, which is generally nonzero.
+- B is true: this is the local accuracy property.
+- C is false: this holds only for linear models with independent features, not in general.
+- D is false: a large local SHAP value does not imply global importance, and the largest value for one prediction need not correspond to the most globally important feature.",,B,0
+T4_terse,3,h18,"Growth from 1 x 10^5 to 8 x 10^5 cells is an 8-fold increase. Since 8 = 2^3, the culture went through 3 doublings in 72 hours.
+
+Doubling time = 72 h ÷ 3 = 24 hours.
+
+Answer: C",C,C,1
+T4_terse,3,h19,"The absolute risk reduction is the control event rate minus the treated event rate: 20% − 15% = 5%, or 0.05.
+
+The number needed to treat is the reciprocal of the absolute risk reduction: NNT = 1 / 0.05 = 20.
+
+Answer: D",D,D,1
+T4_terse,3,h20,"The question asks about fitting a StandardScaler on the full dataset before the train/test split. The scaler learns the mean and standard deviation from all rows, including the test rows. This means information about the test set's distribution leaks into the preprocessing of the training data, so the test evaluation is no longer a fully independent check. The usual consequence is that the test performance estimate tends to be optimistically biased. The model does not fail to converge, training accuracy does not drop to chance, and categorical features are not dropped by scaling.
+
+Answer: B",B,B,1

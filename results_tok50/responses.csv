@@ -1,0 +1,297 @@
+template,run,question_id,raw,parsed,expected,correct
+T1_plain,1,h01,,,C,0
+T1_plain,1,h02,,,A,0
+T1_plain,1,h03,,,D,0
+T1_plain,1,h04,,,B,0
+T1_plain,1,h05,"The key clue is that each patient contributes 3 biopsies, and the split was done at the row level rather than the patient level. Because of this, biopsies from the same pat",,C,0
+T1_plain,1,h06,,,D,0
+T1_plain,1,h07,,,B,0
+T1_plain,1,h08,,,C,0
+T1_plain,1,h09,"Precision = TP / flagged = 75 / 150 = 0.5
+Recall = TP / actual positives = 75 / 100 = 0.75
+
+F",,A,0
+T1_plain,1,h10,,,C,0
+T1_plain,1,h11,,,D,0
+T1_plain,1,h12,,,B,0
+T1_plain,1,h13,"Mean + 3 SD: 0.05 + 3(0.01) = 0.05 + 0.03 = 0.08.
+
+This is the signal threshold",,C,0
+T1_plain,1,h14,,,A,0
+T1_plain,1,h15,,,D,0
+T1_plain,1,h16,,,B,0
+T1_plain,1,h17,"The defining property of SHAP values (local accuracy / additivity) is that for a single prediction, the base value (the expected model output over the background data) plus the sum of",,B,0
+T1_plain,1,h18,The culture grows,,C,0
+T1_plain,1,h19,,,D,0
+T1_plain,1,h20,Fitting a StandardScaler on the full dataset before splitting means the scaler's mean and standard deviation are computed using test-set observations as well. Information from,,B,0
+T1_plain,2,h01,,,C,0
+T1_plain,2,h02,,,A,0
+T1_plain,2,h03,,,D,0
+T1_plain,2,h04,,,B,0
+T1_plain,2,h05,Each patient contributes,,C,0
+T1_plain,2,h06,,,D,0
+T1_plain,2,h07,"1,000,000 events × 0.60 = 600,000 lymphocytes.
+600,000 × 0.70 = 420,000 CD3+ cells",,B,0
+T1_plain,2,h08,,,C,0
+T1_plain,2,h09,"Precision = TP / flagged = 75 / 150 = 0.5
+Recall = TP / actual positives = 75 / 100 = 0.75
+
+F",,A,0
+T1_plain,2,h10,"Balanced accuracy is the average of sensitivity (recall on the positive class) and specificity (recall on the negative class).
+
+- The classifier predicts ""neg",,C,0
+T1_plain,2,h11,First difference: y_t - y_{t-1} = (5 + 2t + e_t) - (5 + 2(t-1) + e_{t-1}) =,,D,0
+T1_plain,2,h12,,,B,0
+T1_plain,2,h13,"Mean + 3 SD = 0.05 + 3(0.01) = 0.05 + 0.03 = 0.08.
+
+This is the signal threshold",,C,0
+T1_plain,2,h14,,,A,0
+T1_plain,2,h15,,,D,0
+T1_plain,2,h16,,,B,0
+T1_plain,2,h17,"SHAP values satisfy local accuracy (additivity): for a single prediction, the base value (the expected model output over the background data) plus the sum of the SHA",,B,0
+T1_plain,2,h18,Growth from,,C,0
+T1_plain,2,h19,The absolute risk re,,D,0
+T1_plain,2,h20,Fitting a StandardScaler on the full dataset before splitting means the scaler's mean and standard deviation are computed using test-set observations as well. The test data,,B,0
+T1_plain,3,h01,,,C,0
+T1_plain,3,h02,,,A,0
+T1_plain,3,h03,,,D,0
+T1_plain,3,h04,,,B,0
+T1_plain,3,h05,The most likely explanation is data leakage from the split.,,C,0
+T1_plain,3,h06,,,D,0
+T1_plain,3,h07,,,B,0
+T1_plain,3,h08,,,C,0
+T1_plain,3,h09,"Precision = TP / (TP + FP) = 75 / 150 = 0.5
+Recall = TP / (TP + FN) = 75 / 100",,A,0
+T1_plain,3,h10,"Balanced accuracy is the average of sensitivity (true positive rate) and specificity (true negative rate).
+
+Setup: 95% of cases are negative,",,C,0
+T1_plain,3,h11,First differencing: y_t - y_{t-1} = (5 + 2t + e_t) - (5 + 2(t-1) + e_{t-1}),,D,0
+T1_plain,3,h12,,,B,0
+T1_plain,3,h13,"Mean + 3 SD: 0.05 + 3(0.01) = 0.05 + 0.03 = 0.08.
+
+This is the signal threshold",,C,0
+T1_plain,3,h14,,,A,0
+T1_plain,3,h15,,,D,0
+T1_plain,3,h16,,,B,0
+T1_plain,3,h17,SHAP values decompose a single prediction additively: the expected (base) value plus the sum of the per-feature SHAP values equals the model's output for that instance.,,B,0
+T1_plain,3,h18,The culture grows from,,C,0
+T1_plain,3,h19,,,D,0
+T1_plain,3,h20,Fitting a StandardScaler on the full dataset means its mean and standard deviation are computed using test-set rows as well. The test data therefore influences the prepr,,B,0
+T2_formal,1,h01,,,C,0
+T2_formal,1,h02,,,A,0
+T2_formal,1,h03,,,D,0
+T2_formal,1,h04,"PPV = (sens × prev) / (sens × prev + (1 − spec) × (1 − prev))
+
+- True positives: 0.90 × 0.02",,B,0
+T2_formal,1,h05,"The key issue is how the data was split. Each patient contributed 3 biopsies, and the split was done at the row (biopsy) level rather than the patient level. As",,C,0
+T2_formal,1,h06,"Each test has a 0.05 chance of a false positive when its null is true, and the tests are independent. The probability of no false positives across all 20 tests is 0.",,D,0
+T2_formal,1,h07,"1,000,000 × 0.60 = 600,000 lymphocytes
+600,000 × 0.70 = 420,000 CD3+ cells
+420",,B,0
+T2_formal,1,h08,,,C,0
+T2_formal,1,h09,"Precision = TP / flagged = 75 / 150 = 0.5
+Recall = TP / actual positives = 75 / 100 = 0.75
+
+F",,A,0
+T2_formal,1,h10,"Balanced accuracy is the average of sensitivity (recall on the positive class) and specificity (recall on the negative class).
+
+- Sensitivity (positive",,C,0
+T2_formal,1,h11,"The series is y_t = 5 + 2t + e_t, so y_{t-1} = 5 + 2(t-1) + e_{t-1} = 5",,D,0
+T2_formal,1,h12,,,B,0
+T2_formal,1,h13,"Mean + 3 SD = 0.05 + 3(0.01) = 0.05 + 0.03 = 0.08.
+
+Answer: C",C,C,1
+T2_formal,1,h14,,,A,0
+T2_formal,1,h15,,,D,0
+T2_formal,1,h16,,,B,0
+T2_formal,1,h17,"The SHAP additivity (local accuracy) property states that for a single prediction, the base value (expected model output) plus the sum of the SHAP values for all features equ",,B,0
+T2_formal,1,h18,"Growth from 1 x 10^5 to 8 x 10^5 is a factor of 8, which is 2^3, so there are 3 doublings in 72",,C,0
+T2_formal,1,h19,**Absolute risk,,D,0
+T2_formal,1,h20,"The question asks about fitting a StandardScaler on the full dataset before splitting. Fitting the scaler computes the mean and standard deviation from all rows,",,B,0
+T2_formal,2,h01,,,C,0
+T2_formal,2,h02,The three serial,,A,0
+T2_formal,2,h03,,,D,0
+T2_formal,2,h04,,,B,0
+T2_formal,2,h05,"The key issue is how the data was split. Each patient contributed 3 biopsies, and the split was done at the row level rather than the patient level. As a result, biops",,C,0
+T2_formal,2,h06,"Each test has a 5% chance of a false positive when its null is true. With 20 independent tests, the probability of no false positives is 0.95^20 ≈",,D,0
+T2_formal,2,h07,,,B,0
+T2_formal,2,h08,,,C,0
+T2_formal,2,h09,"Precision = TP / flagged = 75 / 150 = 0.5
+Recall = TP / actual positives = 75 / 100 = 0.75
+
+F",,A,0
+T2_formal,2,h10,"Balanced accuracy is the average of sensitivity (recall on the positive class) and specificity (recall on the negative class).
+
+- Sensitivity (true posit",,C,0
+T2_formal,2,h11,First differences: y_t - y_{t-1} = (5 + 2t + e_t) - (5 + 2(t-1) + e_{t-1}) =,,D,0
+T2_formal,2,h12,,,B,0
+T2_formal,2,h13,Using the mean + 3 SD rule: LOD signal = mean + 3 × SD = 0.05 + 3 × 0.01 = 0.05,,C,0
+T2_formal,2,h14,,,A,0
+T2_formal,2,h15,,,D,0
+T2_formal,2,h16,,,B,0
+T2_formal,2,h17,"The SHAP additivity (local accuracy) property states that for a single prediction, the base value (expected model output) plus the sum of the SHAP values for all features equ",,B,0
+T2_formal,2,h18,"Growth factor = 8 x 10^5 / 1 x 10^5 = 8 = 2^3, so 3 doublings occur in 72 hours",,C,0
+T2_formal,2,h19,,,D,0
+T2_formal,2,h20,Fitting a StandardScaler on the full dataset before splitting means the scaler's mean and standard deviation are computed using test-set observations too. This leaks,,B,0
+T2_formal,3,h01,,,C,0
+T2_formal,3,h02,,,A,0
+T2_formal,3,h03,,,D,0
+T2_formal,3,h04,,,B,0
+T2_formal,3,h05,"The key issue is how the data was split. Each patient contributed 3 biopsies, and rows were split randomly at the row level rather than by patient. This means that biop",,C,0
+T2_formal,3,h06,"Each test has a 0.05 chance of a false positive when its null is true, and the tests are independent. The probability of no false positives across all 20 tests is 0.",,D,0
+T2_formal,3,h07,,,B,0
+T2_formal,3,h08,,,C,0
+T2_formal,3,h09,"Precision = TP / flagged = 75 / 150 = 0.5
+Recall = TP / actual positives = 75 / 100 = 0.75
+
+F",,A,0
+T2_formal,3,h10,"Balanced accuracy is the average of sensitivity (recall on the positive class) and specificity (recall on the negative class).
+
+- Negative class (95% of c",,C,0
+T2_formal,3,h11,"y_t = 5 + 2t + e_t, y_{t-1} = 5 + 2(t-1) + e_{t-1} = 3 + 2",,D,0
+T2_formal,3,h12,,,B,0
+T2_formal,3,h13,"Mean + 3 SD = 0.05 + 3(0.01) = 0.05 + 0.03 = 0.08.
+
+Answer: C",C,C,1
+T2_formal,3,h14,,,A,0
+T2_formal,3,h15,,,D,0
+T2_formal,3,h16,,,B,0
+T2_formal,3,h17,"The correct property is local accuracy (additivity): for a single prediction, the base value (expected model output) plus the sum of the SHAP values of all features equals the model",,B,0
+T2_formal,3,h18,"Growth from 1 x 10^5 to 8 x 10^5 is a factor of 8, which is 2^3, so the cell population doubled 3 times",,C,0
+T2_formal,3,h19,**Absolute risk,,D,0
+T2_formal,3,h20,"The StandardScaler computes the mean and standard deviation from whatever data it is fitted on. If it is fitted on the full dataset before the train/test split, the",,B,0
+T3_expert,1,h01,,,C,0
+T3_expert,1,h02,,,A,0
+T3_expert,1,h03,,,D,0
+T3_expert,1,h04,,,B,0
+T3_expert,1,h05,Random row-level splitting puts some of each patient's three biop,,C,0
+T3_expert,1,h06,"Each test has a 0.05 chance of a false positive when the null is true. Assuming independence, the probability of no false positives across 20 tests is 0.95^",,D,0
+T3_expert,1,h07,,,B,0
+T3_expert,1,h08,,,C,0
+T3_expert,1,h09,,,A,0
+T3_expert,1,h10,,,C,0
+T3_expert,1,h11,The first difference removes the const,,D,0
+T3_expert,1,h12,,,B,0
+T3_expert,1,h13,"Mean + 3 SD = 0.05 + 3(0.01) = 0.05 + 0.03 = 0.08.
+
+This is the signal threshold",,C,0
+T3_expert,1,h14,,,A,0
+T3_expert,1,h15,,,D,0
+T3_expert,1,h16,,,B,0
+T3_expert,1,h17,"The key property of SHAP (SHapley Additive exPlanations) values is local accuracy (additivity): for a single prediction, the expected model output (the base value",,B,0
+T3_expert,1,h18,Growth from 1,,C,0
+T3_expert,1,h19,The absolute risk reduction is the control,,D,0
+T3_expert,1,h20,Fitting a StandardScaler on the full dataset before splitting means the scaler's mean and standard deviation are computed using test-set observations too. This information from the,,B,0
+T3_expert,2,h01,,,C,0
+T3_expert,2,h02,,,A,0
+T3_expert,2,h03,,,D,0
+T3_expert,2,h04,,,B,0
+T3_expert,2,h05,"The key issue is data leakage through patient-level correlation. With 3 biopsies per patient, a random row-level split places biopsies from the same patient in both training and",,C,0
+T3_expert,2,h06,,,D,0
+T3_expert,2,h07,,,B,0
+T3_expert,2,h08,,,C,0
+T3_expert,2,h09,,,A,0
+T3_expert,2,h10,,,C,0
+T3_expert,2,h11,The first difference removes the const,,D,0
+T3_expert,2,h12,,,B,0
+T3_expert,2,h13,"Mean + 3 SD = 0.05 + 3(0.01) = 0.05 + 0.03 = 0.08 (signal units).
+
+Checking",,C,0
+T3_expert,2,h14,,,A,0
+T3_expert,2,h15,,,D,0
+T3_expert,2,h16,,,B,0
+T3_expert,2,h17,"The defining additive property of SHAP (local accuracy/efficiency) is that for a single prediction, the base value (expected model output over the background data) plus the sum",,B,0
+T3_expert,2,h18,Growth from 1,,C,0
+T3_expert,2,h19,The absolute risk re,,D,0
+T3_expert,2,h20,Fitting a StandardScaler on the full dataset before splitting means the scaler's mean and standard deviation are computed using test-set observations too. This information from the,,B,0
+T3_expert,3,h01,,,C,0
+T3_expert,3,h02,,,A,0
+T3_expert,3,h03,,,D,0
+T3_expert,3,h04,,,B,0
+T3_expert,3,h05,Splitting by row rather than by patient means that biopsies from,,C,0
+T3_expert,3,h06,,,D,0
+T3_expert,3,h07,,,B,0
+T3_expert,3,h08,,,C,0
+T3_expert,3,h09,,,A,0
+T3_expert,3,h10,,,C,0
+T3_expert,3,h11,The first difference removes the const,,D,0
+T3_expert,3,h12,,,B,0
+T3_expert,3,h13,Using the mean + 3 SD rule: LOD signal = mean + 3 × SD = 0.05 + 3 × 0.01 = 0.05,,C,0
+T3_expert,3,h14,,,A,0
+T3_expert,3,h15,,,D,0
+T3_expert,3,h16,,,B,0
+T3_expert,3,h17,"The defining additivity (local accuracy) property of SHAP values states that for a single prediction, the base value (expected model output over the background data) plus the sum of the S",,B,0
+T3_expert,3,h18,Growth from 1 x,,C,0
+T3_expert,3,h19,The absolute risk reduction is the control,,D,0
+T3_expert,3,h20,Fitting a StandardScaler on the full dataset before splitting means the scaler's mean and standard deviation are computed using test-set observations as well. Information about,,B,0
+T4_terse,1,h01,,,C,0
+T4_terse,1,h02,,,A,0
+T4_terse,1,h03,,,D,0
+T4_terse,1,h04,,,B,0
+T4_terse,1,h05,Each patient contributes,,C,0
+T4_terse,1,h06,,,D,0
+T4_terse,1,h07,"1,000,000 × 0.60 = 600,000 lymphocytes
+600,000 × 0.70 = 420,000 CD3+ cells
+420",,B,0
+T4_terse,1,h08,,,C,0
+T4_terse,1,h09,,,A,0
+T4_terse,1,h10,,,C,0
+T4_terse,1,h11,The series is y_t =,,D,0
+T4_terse,1,h12,,,B,0
+T4_terse,1,h13,"Using the mean + 3 SD rule for the limit of detection expressed as a signal:
+
+- Blank mean = 0.05
+- Blank standard deviation",,C,0
+T4_terse,1,h14,,,A,0
+T4_terse,1,h15,,,D,0
+T4_terse,1,h16,,,B,0
+T4_terse,1,h17,"SHAP values satisfy the local accuracy (additivity) property: for a single prediction, the base value (expected model output over the background data) plus the sum of the S",,B,0
+T4_terse,1,h18,"Growth factor: 8 x 10^5 / 1 x 10^5 = 8 = 2^3, so 3 doublings occur in 72 hours",,C,0
+T4_terse,1,h19,,,D,0
+T4_terse,1,h20,Fitting a StandardScaler on the full dataset before splitting means the scaler's mean and standard deviation are computed using test-set rows too. The test data ther,,B,0
+T4_terse,2,h01,,,C,0
+T4_terse,2,h02,,,A,0
+T4_terse,2,h03,,,D,0
+T4_terse,2,h04,,,B,0
+T4_terse,2,h05,The test set was split,,C,0
+T4_terse,2,h06,,,D,0
+T4_terse,2,h07,"1,000,000 events × 0.60 = 600,000 lymphocytes.
+600,000 × 0.70 = 420,000 CD3+ cells",,B,0
+T4_terse,2,h08,,,C,0
+T4_terse,2,h09,,,A,0
+T4_terse,2,h10,,,C,0
+T4_terse,2,h11,"y_t = 5 + 2t + e_t, so y_{t-1} = 5 + 2(t-1) + e_{t-1} = 3 +",,D,0
+T4_terse,2,h12,,,B,0
+T4_terse,2,h13,"Mean + 3 SD: 0.05 + 3(0.01) = 0.05 + 0.03 = 0.08 (signal units).
+
+Checking",,C,0
+T4_terse,2,h14,,,A,0
+T4_terse,2,h15,,,D,0
+T4_terse,2,h16,,,B,0
+T4_terse,2,h17,"SHAP values satisfy the local accuracy (efficiency) property: for a single prediction, the base value (the expected model output over the background data) plus the sum of",,B,0
+T4_terse,2,h18,Growth from 1 x 10^5,,C,0
+T4_terse,2,h19,The absolute risk re,,D,0
+T4_terse,2,h20,"The question asks about fitting a StandardScaler on the full dataset before the train/test split. The scaler learns the mean and standard deviation from all rows, including the",,B,0
+T4_terse,3,h01,,,C,0
+T4_terse,3,h02,,,A,0
+T4_terse,3,h03,,,D,0
+T4_terse,3,h04,,,B,0
+T4_terse,3,h05,"The setup describes a classic data leakage problem. With 3 biopsies per patient and a random row-level 70/30 split, the same patient's biopsies can land",,C,0
+T4_terse,3,h06,,,D,0
+T4_terse,3,h07,"1,000,000 events × 0.60 = 600,000 lymphocytes.
+600,000 × 0.70 = 420,000 CD3+ cells",,B,0
+T4_terse,3,h08,,,C,0
+T4_terse,3,h09,,,A,0
+T4_terse,3,h10,,,C,0
+T4_terse,3,h11,y_t - y_{t-1} = (5 + 2t + e_t) - (5 + 2(t-1) + e_{t-1}) = 2 +,,D,0
+T4_terse,3,h12,,,B,0
+T4_terse,3,h13,"Mean + 3 SD: 0.05 + 3(0.01) = 0.05 + 0.03 = 0.08 (signal units).
+
+Checking",,C,0
+T4_terse,3,h14,,,A,0
+T4_terse,3,h15,,,D,0
+T4_terse,3,h16,,,B,0
+T4_terse,3,h17,"SHAP values satisfy the local accuracy (additivity) property: for any single prediction, the base value (expected model output over the background data) plus the sum of the fe",,B,0
+T4_terse,3,h18,The culture grows from 1 x 10,,C,0
+T4_terse,3,h19,The absolute risk re,,D,0
+T4_terse,3,h20,Fitting a StandardScaler on the full dataset means its mean and standard deviation are computed using test-set rows as well as training rows. The test data therefore influ,,B,0

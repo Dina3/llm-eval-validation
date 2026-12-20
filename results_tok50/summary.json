@@ -1,0 +1,33 @@
+{
+  "model": "claude-haiku-5-5",
+  "temperature": 1.0,
+  "n_questions": 20,
+  "repeats_per_template": 3,
+  "template_mean_accuracy": {
+    "T1_plain": 0.0,
+    "T2_formal": 0.03333333333333333,
+    "T3_expert": 0.0,
+    "T4_terse": 0.0
+  },
+  "grand_mean_accuracy": 0.008333333333333333,
+  "repeatability_sd": 0.014433756729740645,
+  "repeatability_cv_pct": 173.20508075688775,
+  "intermediate_precision_sd": 0.020412414523193152,
+  "intermediate_precision_cv_pct": 244.94897427831782,
+  "max_template_deviation_pct_points": 2.5,
+  "questions_with_inconsistent_answers": {
+    "h13": 0.8333333333333334
+  },
+  "unparseable_responses": 238,
+  "total_responses": 240,
+  "acceptance_criteria": {
+    "repeatability_cv_pct_max": 5.0,
+    "intermediate_precision_cv_pct_max": 10.0,
+    "max_template_deviation_pct_points": 10.0
+  },
+  "verdict": {
+    "repeatability": false,
+    "intermediate_precision": false,
+    "robustness": true
+  }
+}
